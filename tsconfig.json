@@ -4,7 +4,7 @@
     "useDefineForClassFields": true,
     "module": "ESNext",
     "lib": ["ESNext", "DOM"],
-    "types": ["vite/client"],
+    "types": ["vite/client", "youtube"],
     "skipLibCheck": true,
 
     /* Bundler mode */
@@ -21,10 +21,11 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
+    "noUncheckedIndexedAccess": true,
 
     /* Crank */
     "jsx": "react-jsx",
     "jsxImportSource": "@b9g/crank"
   },
-  "include": ["src"]
+  "include": ["src", "src/**/*.d.ts"],
 }

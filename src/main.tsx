@@ -1,7 +1,7 @@
 import { renderer } from "@b9g/crank/dom";
-import { Counter } from "./counter";
+import { App } from "./App";
 
 renderer.render(
-  <Counter />,
-  document.getElementById("app")!
+  <App />,
+  document.body
 );
