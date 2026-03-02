@@ -33,24 +33,12 @@ export async function* YoutubePlayer(this: Context<typeof YoutubePlayer>, { vide
     });
   });
 
-  yield (
-    <>
-      <div
-        id={id}
-        className={twMerge("w-full h-auto aspect-video", this.props.className)}
-      />
-      <Flex>
-        <input
-          id={`${id}-checkbox`}
-          type="checkbox"
-          defaultChecked={loop}
-          onchange={handleCheck}
-        />
-        <label htmlFor={`${id}-checkbox`}>
-          Loop
-        </label>
-      </Flex>
-    </>
+  const playerEl = (
+    <div
+      id={id}
+      key={id}
+      className="w-full h-full"
+    />
   );
 
   for (const { videoId: newVideoId } of this) {
@@ -58,7 +46,28 @@ export async function* YoutubePlayer(this: Context<typeof YoutubePlayer>, { vide
       player?.loadVideoById(newVideoId);
       videoId = newVideoId;
     }
-    yield null;
+
+    yield (
+      <>
+        <div
+          copy="children"
+          className={twMerge("w-full h-auto aspect-video", this.props.className)}
+        >
+          {playerEl}
+        </div>
+        <Flex>
+          <input
+            id={`${id}-checkbox`}
+            type="checkbox"
+            defaultChecked={loop}
+            onchange={handleCheck}
+          />
+          <label htmlFor={`${id}-checkbox`}>
+            Loop
+          </label>
+        </Flex>
+      </>
+    );
   }
 
   player?.destroy();
