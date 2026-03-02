@@ -8,15 +8,9 @@ export type YoutubePlayerProps = {
   videoId: string;
 } & JSX.IntrinsicAttributes;
 
-export async function* YoutubePlayer(this: Context<typeof YoutubePlayer>, { }: WithClassName<YoutubePlayerProps>) {
+export async function* YoutubePlayer(this: Context<typeof YoutubePlayer>, { videoId }: WithClassName<YoutubePlayerProps>) {
   const id = useId();
   let player = null as YT.Player | null;
-
-  const handleYtEvent = (e: YT.OnStateChangeEvent) => {
-    if (e.data === YT.PlayerState.ENDED && loop) {
-      player?.playVideo();
-    }
-  }
 
   let loop = true;
   const handleCheck = (e: InputEvent) => {
@@ -24,9 +18,15 @@ export async function* YoutubePlayer(this: Context<typeof YoutubePlayer>, { }: W
     loop = e.target.checked;
   }
 
+  const handleYtEvent = (e: YT.OnStateChangeEvent) => {
+    if (e.data === YT.PlayerState.ENDED && loop) {
+      player?.playVideo();
+    }
+  }
+
   this.after(async () => {
     player = await youtubePlayer(id, {
-      videoId: this.props.videoId,
+      videoId,
       events: {
         onStateChange: handleYtEvent,
       }
@@ -53,8 +53,11 @@ export async function* YoutubePlayer(this: Context<typeof YoutubePlayer>, { }: W
     </>
   );
 
-  for ({} of this) {
-    player?.loadVideoById(this.props.videoId);
+  for (const { videoId: newVideoId } of this) {
+    if (newVideoId !== videoId) {
+      player?.loadVideoById(newVideoId);
+      videoId = newVideoId;
+    }
     yield null;
   }
 
