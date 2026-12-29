@@ -1,17 +1,36 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/alpine
 {
-  "name": "app",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": ".."
-  },
+  "name": "crank-practice",
+  "image": "node:24-slim",
   "runArgs": [
-    "--name=app"
+    "--name=crank-practice"
   ],
+  "remoteUser": "node",
+  "updateRemoteUserUID": true,
   "workspaceFolder": "/usr/src/app",
   "workspaceMount": "source=${localWorkspaceFolder},target=${containerWorkspaceFolder},type=bind,consistency=cached",
   "mounts": [
-    "source=volume-for-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
-  ]
+    "source=${devcontainerId}-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
+    // cline configs
+    "source=${localEnv:HOME}/dotfiles/cline/config/rules,target=/home/node/.cline/rules,type=bind,readonly",
+    "source=${localEnv:HOME}/dotfiles/cline/config/workflows,target=/home/node/.cline/workflows,type=bind,readonly",
+    // cline configs for dev container
+    // コンフィグをバインドして流用したかったが、うまくいかなかったので別のアプローチを考える
+    // "source=${localEnv:HOME}/dotfiles/cline/config-devcontainer/data/settings/providers.json,target=/home/node/.cline/data/settings/providers.json,type=bind",
+    // "source=${localEnv:HOME}/dotfiles/cline/config-devcontainer/data/settings/cline_mcp_settings.json,target=/home/node/.cline/data/settings/cline_mcp_settings.json,type=bind"
+  ],
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": false,
+      "installOhMyZsh": false,
+      "upgradePackages": false
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "saoudrizwan.claude-dev"
+      ]
+    }
+  },
+  // "postCreateCommand": "sudo chown -R node:node /home/node/.cline"
 }
